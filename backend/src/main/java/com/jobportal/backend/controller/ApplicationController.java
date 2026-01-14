@@ -1,13 +1,10 @@
 package com.jobportal.backend.controller;
 
 
-import com.jobportal.backend.entity.Application;
-import com.jobportal.backend.repository.ApplicationRepository;
+import com.jobportal.backend.dto.ApplicationResponseDto;
 import com.jobportal.backend.service.ApplicationService;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/applications")
@@ -20,7 +17,17 @@ public class ApplicationController {
     }
 
     @PostMapping("/apply")
-    public Application applyForJob(@RequestParam Long userId, @RequestParam Long jobId){
+    public ApplicationResponseDto applyForJob(@RequestParam Long userId, @RequestParam Long jobId){
         return applicationService.applyForJob(jobId,userId);
+    }
+
+
+    @GetMapping("/user/{userId}")
+    public Page<ApplicationResponseDto> getUserApplications(
+            @PathVariable Long userId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int pageSize
+    ){
+        return applicationService.getApplicationByUser(userId,page,pageSize);
     }
 }
