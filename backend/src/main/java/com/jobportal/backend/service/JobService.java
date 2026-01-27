@@ -39,7 +39,6 @@ public class JobService {
         return new JobResponseDto(
                 jobs.getId(),
                 jobs.getTitle(),
-                jobs.getDescription(),
                 jobs.getLocation(),
                 jobs.getCreatedBy().getFirstName(),
                 jobs.getCreatedAt()
