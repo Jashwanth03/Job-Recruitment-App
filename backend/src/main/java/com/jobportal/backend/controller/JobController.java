@@ -1,12 +1,13 @@
 package com.jobportal.backend.controller;
 
+import com.jobportal.backend.dto.JobDetailResponseDto;
 import com.jobportal.backend.dto.JobResponseDto;
 import com.jobportal.backend.service.JobService;
 import org.springframework.data.domain.Page;
 
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
+
 
 
 @RestController
@@ -26,6 +27,10 @@ public class JobController {
         return jobService.getAllJobs(page,size);
     }
 
+    @GetMapping("/{jobId}")
+    public JobDetailResponseDto getJobById(@PathVariable Long jobId){
+        return jobService.getJobById(jobId);
+    }
 
 
 }

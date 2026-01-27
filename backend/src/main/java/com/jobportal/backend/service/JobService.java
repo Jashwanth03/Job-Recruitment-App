@@ -1,7 +1,9 @@
 package com.jobportal.backend.service;
 
+import com.jobportal.backend.dto.JobDetailResponseDto;
 import com.jobportal.backend.dto.JobResponseDto;
 import com.jobportal.backend.entity.Job;
+import com.jobportal.backend.exceptions.ResourceNotFoundException;
 import com.jobportal.backend.repository.JobRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -33,16 +35,32 @@ public class JobService {
         return jobRepository.findAll(pageable).map(this::mapToDto);
 
     }
-
     private JobResponseDto mapToDto(Job jobs) {
         return new JobResponseDto(
                 jobs.getId(),
                 jobs.getTitle(),
                 jobs.getDescription(),
                 jobs.getLocation(),
-                jobs.getCreatedAt(),
-                jobs.getCreatedBy().getId(),
-                jobs.getCreatedBy().getFirstName()
+                jobs.getCreatedBy().getFirstName(),
+                jobs.getCreatedAt()
         );
+    }
+
+    private JobDetailResponseDto mapToDetailDto(Job jobs) {
+        return new JobDetailResponseDto(
+                jobs.getId(),
+                jobs.getTitle(),
+                jobs.getDescription(),
+                jobs.getLocation(),
+                jobs.getCreatedBy().getFirstName(),
+                jobs.getCreatedAt()
+        );
+    }
+
+    public JobDetailResponseDto getJobById(Long jobId){
+        Job job = jobRepository.findById(jobId)
+                .orElseThrow(()-> new ResourceNotFoundException("Job not found with Id : "+jobId));
+
+        return mapToDetailDto(job);
     }
 }

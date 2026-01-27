@@ -9,7 +9,7 @@ public record JobResponseDto(
         String title,
         String description,
         String location,
-        LocalDateTime createdAt,
-        Long createdById, //instead of user entity here ... Because Entity will be Leaked
-        String recruiterName
+        String recruiterName,
+        LocalDateTime createdAt
+
 ) { }
