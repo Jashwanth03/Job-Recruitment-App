@@ -98,7 +98,7 @@ public class ApplicationService {
 
     public Page<ApplicationResponseDto> getApplicationByUser(Long userId , int page , int pageSize){
         //Fetch User -- > validate
-        //      fetch application using paginations
+        //      fetch application using pagination
         //      map each application ----> Dto
         //return Page<Dto>
 
@@ -106,10 +106,10 @@ public class ApplicationService {
         //fetching user with id
         User user = userRepository.findById(userId).orElseThrow(() -> new ResourceNotFoundException("User not found with id : " + userId));
 
-        //fetching application using paginations
+        //fetching application using pagination
         Pageable pageable = PageRequest.of(page, pageSize); //describes how to fetch data --> do not fetch data
 
-        //mapping each appliaction to Dto
+        //mapping each application to Dto
         return applicationRepository.findByUser(user,pageable)
                 .map(this::mapToDto); // converts application entities to DTO ---> means map.(application -> mapToDto(application))
                 //method reference
